@@ -3,33 +3,33 @@ import { FadeIn } from '../components/FadeIn';
 const CAPABILITIES = [
   {
     number: '01',
-    name: 'Embedded C & Bare-Metal',
+    name: 'CAD & 3D Printing (STL / 3MF / STEP)',
     description:
-      'Writing clean, robust Embedded C/C++ for bare-metal & RTOS environments — direct register manipulation (GPIOA->BSRR), hardware x4 quadrature encoders, and 2.8 kHz PID/LQR control loops on STM32F411 & RP2040.',
+      'Parametric 3D mechanical CAD designing (Build123d) and 3D-printable part engineering (STL, 3MF, STEP) — including TPU 95A combat-bot chassis, 9.77:1 2-stage 8520 gearboxes, and custom robot mounts.',
   },
   {
     number: '02',
-    name: 'Verilog HDL & RTL Design',
+    name: 'PCB Designing (KiCad 10)',
     description:
-      'Designing and simulating digital circuits using Verilog HDL, architecting state machines in RTL, and exploring FPGA architectures and computer organization.',
+      'End-to-end schematic capture, custom footprints, high-current power trunks, and 0-DRC/0-ERC 2-layer PCB layouts — swept-delta FLF carrier, 70×90 mm Micromouse 2W, ESP32-C6 GameBox, and 32-sensor femto satellite.',
   },
   {
     number: '03',
-    name: 'Custom PCB Design (KiCad 10)',
+    name: 'SMD Assembly & Hardware Bring-Up',
     description:
-      'Schematic capture, custom footprints, and 0-DRC/0-ERC 2-layer PCB layouts — including a 50×70 mm STM32 active-suction carrier, a 70×90 mm modular Micromouse 2W PCB, and a 32-sensor femto satellite PCB.',
+      'Hands-on SMD (Surface-Mount Device) & through-hole PCB assembly, hot-air/iron soldering, power-rail & continuity validation, and sensor/IMU bench bring-up.',
   },
   {
     number: '04',
-    name: 'Autonomous Robotics & UAVs',
+    name: 'Embedded C & Verilog HDL',
     description:
-      'Building competition-grade Micromouse and Meshmerize line-maze solvers, autonomous search-and-rescue drones, and researching coordinated multi-drone swarm protocols.',
+      'Bare-metal Embedded C/C++ (STM32F411, RP2040, ESP32-C6) with direct register control, 2.8 kHz PID & state-space LQR loops, alongside Verilog HDL RTL state machines and FPGA architectures.',
   },
   {
     number: '05',
-    name: 'Full-Stack & Leadership',
+    name: 'Robotics, RF & Full-Stack Systems',
     description:
-      'Built NAGRIK-AI (React 19, TypeScript, FastAPI, Groq/Gemini). Junior Coordinator at IEEE RAS MUJ, ACM, IEEE-AESS, NEXUS & E-Cell. 3rd Place at TechIdeate Micromouse & INSPIRE Award – MANAK (2024).',
+      'Competition FLF & Micromouse solvers, 1.5 kg combat robotics, 10-ch dual-radio NRF24L01+ / SX1278 LoRa TX/RX, and full-stack AI/web apps (React, TypeScript, FastAPI).',
   },
 ];
 

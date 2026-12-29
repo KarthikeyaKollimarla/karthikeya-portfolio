@@ -1,5 +1,5 @@
 import { motion, MotionValue, useScroll, useTransform } from 'framer-motion';
-import { Award, Cpu, Instagram, Linkedin, Mail } from 'lucide-react';
+import { Award, Cpu, ExternalLink, Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { useRef } from 'react';
 import { ContactButton } from '../components/ContactButton';
 import { FadeIn } from '../components/FadeIn';
@@ -10,6 +10,7 @@ interface FeaturedProject {
   category: string;
   name: string;
   summary: string;
+  repoUrl: string;
   col1Images: [string, string];
   col2Image: string;
 }
@@ -17,87 +18,119 @@ interface FeaturedProject {
 const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     number: '01',
-    category: 'Dec 2026 – Present · Manipal University Jaipur',
-    name: 'STM32F411 + Active Suction Bot',
+    category: 'C++ · KiCad PCB · 2-Stage Gearbox CAD',
+    name: 'LH44 v3.0 — 140g FLF Robot',
     summary:
-      'Custom 50×70 mm KiCad 10 PCB (0 DRC/ERC), STM32F411CEU6 @ 100 MHz, ARC16 16-ch IR array, x4 quadrature encoders (TIM1/TIM3), MPU-9250 IMU, 25 kHz ESC ducted suction impeller, Dijkstra solver & 2.8 kHz PID (Dry Run 30s, Shortest-Path 26s, FLF 8s).',
+      '140g ultra-fast FLF robot: STM32F411, Swept-Delta KiCad PCB, 9.77:1 2-stage 8520 gearbox CAD (STL/STEP), LQR firmware & 15.67m track optimization, alongside Active Suction & 2.8 kHz PID.',
+    repoUrl: 'https://github.com/KarthikeyaKollimarla/lh44-flf-bot',
     col1Images: ['/images/stm32-pcb.jpg', '/images/micromouse-win.jpg'],
     col2Image: '/images/stm32-pcb.jpg',
   },
   {
     number: '02',
-    category: 'Oct 2026 – Present · IIT Hyderabad / TechIdeate 3rd',
-    name: 'Micromouse 2W PCB & LQR Stack',
+    category: 'Python · KiCad 10 · IIT Hyderabad',
+    name: 'Pico de Galle — Micromouse 2W',
     summary:
-      'Custom 70×90 mm 2-layer modular PCB (0 DRC), Raspberry Pi Pico 2W, 74HC238N & CD4051 multiplexed 6-pair IR array, MPU-6500/9250 IMU, MicroPython coupled state-space LQR controller & dynamic floodfill. 3rd Place at TechIdeate 2026.',
+      'Custom 70×90 mm 2-layer modular PCB (0 DRC), Raspberry Pi Pico 2W, 74HC238N & CD4051 multiplexed IR array, MicroPython coupled state-space LQR controller & dynamic floodfill. 3rd Place at TechIdeate 2026.',
+    repoUrl: 'https://github.com/KarthikeyaKollimarla/micromouse-maze-explorer-mpy',
     col1Images: ['/images/micromouse-pcb-top.jpg', '/images/micromouse-win.jpg'],
     col2Image: '/images/micromouse-pcb-both.jpg',
   },
   {
     number: '03',
-    category: 'Oct 2026 – Present · OFFGRID Full-Stack AI',
-    name: 'NAGRIK-AI ("Your City. Your Voice.")',
+    category: 'TypeScript · React 19 · FastAPI · AI',
+    name: 'OFFGRID / NAGRIK-AI Platform',
     summary:
-      'AI civic grievance triage platform with Web Speech API (English, Hindi, Hinglish), Leaflet.heat hotspot mapping, deterministic safety guardrails over Groq/Gemini LLMs, React 19, TypeScript, Tailwind v4, FastAPI, SQLAlchemy & Vercel.',
-    col1Images: ['/images/nagrik-ai.png', '/images/nagrik-ai.png'],
+      'AI civic grievance triage platform ("Your City. Your Voice.") with Web Speech API (English, Hindi, Hinglish), Leaflet.heat hotspot mapping, deterministic safety guardrails over Groq/Gemini LLMs & Vercel deployment.',
+    repoUrl: 'https://github.com/KarthikeyaKollimarla/OFFGRID-FINAL-',
+    col1Images: ['/images/nagrik-ai.png', '/images/profile-banner.jpg'],
     col2Image: '/images/nagrik-ai.png',
   },
 ];
 
-const ARCHIVE_PROJECTS = [
+const GITHUB_REPOS = [
   {
-    title: 'STM32F411 Meshmerize Solver',
-    status: 'Sphinx · MNIT Jaipur',
+    title: 'lh44-flf-bot',
+    status: 'C++ · Hardware & CAD',
+    url: 'https://github.com/KarthikeyaKollimarla/lh44-flf-bot',
     detail:
-      '100 MHz ARM Cortex-M4, ARC16 IR array, MPU6050 dual-stage gyro & optical line-lock pivoting, 12 ms active reverse plug-braking, direct GPIOA->BSRR control & Dijkstra solver.',
+      'LH44 v3.0 — 140g Ultra-Fast FLF Robot (STM32F411, Swept-Delta KiCad PCB, 9.77:1 2-Stage 8520 Gearbox CAD, LQR Firmware & 15.67m Track).',
   },
   {
-    title: 'FLIGHT TRACKER',
-    status: 'Sep – Oct 2026 · MUJ',
+    title: 'rage-1.5kg-combat-bot',
+    status: 'Python · Build123d CAD',
+    url: 'https://github.com/KarthikeyaKollimarla/rage-1.5kg-combat-bot',
     detail:
-      'Flight tracking & telemetry visualization project built at Manipal University Jaipur.',
+      'RAGE — 1.5 kg (3 lb) invertible 2WD eggbeater combat robot with TPU 95A chassis, Build123d parametric CAD, STEP/STL 3D print files, and BOM.',
   },
   {
-    title: 'Autonomous Search & Rescue Drone',
-    status: 'Ongoing · Robotics',
+    title: 'flysky-rp2040-tx-rx',
+    status: 'C++ · RF & Telemetry',
+    url: 'https://github.com/KarthikeyaKollimarla/flysky-rp2040-tx-rx',
     detail:
-      'Autonomous drone for target identification, navigation, obstacle avoidance, and real-time data transmission in SAR scenarios.',
+      '10-channel FlySky-style dual-radio (NRF24L01+ & SX1278 LoRa) RP2040 TX/RX with 1.96" OLED, ILI9341 FPV telemetry TFT, and RX5808 tuner.',
   },
   {
-    title: 'Swarm Drone Technology',
-    status: 'Ongoing · Research',
+    title: 'esp32c6-spy-gamebox',
+    status: 'JS · KiCad 10 PCB',
+    url: 'https://github.com/KarthikeyaKollimarla/esp32c6-spy-gamebox',
     detail:
-      'Research on coordinated multi-drone systems, communication protocols, and collaborative coordination algorithms.',
+      'ESP32-C6 Spy GameBox, KiCad 10 2-layer carrier PCB, Arduino Mega 2560 USB Web Games & 12-Ch DJ Audio Mixer.',
   },
   {
-    title: '32-Sensor Femto Satellite PCB',
-    status: 'Custom PCB · Under 20 g',
+    title: 'hammer-time-flf-maze',
+    status: 'C++ · STM32F411',
+    url: 'https://github.com/KarthikeyaKollimarla/hammer-time-flf-maze',
     detail:
-      'Custom PCB integrating 32 sensors for a femto satellite payload under 20 g using raw ICs and sensor boards.',
+      'STM32F411CEU6 Autonomous Maze Solver & Fastest Line Follower (FLF) firmware with active suction, Dijkstra solver & 2.8 kHz PID.',
   },
   {
-    title: 'Smart Irrigation Module',
-    status: 'INSPIRE Award – MANAK 2024',
+    title: 'micromouse-maze-explorer-mpy',
+    status: 'MicroPython · LQR',
+    url: 'https://github.com/KarthikeyaKollimarla/micromouse-maze-explorer-mpy',
     detail:
-      'Automates fertiliser pumping, detects harvest time & crop disease via AI vision, combining mixed cropping, biogas & hydroculture.',
+      'Pico de Galle — Raspberry Pi Pico 2 MicroPython autonomous maze-solving micromouse firmware for IIT Hyderabad Maze Explorer.',
   },
   {
-    title: 'Humanoid Robot (SAR & Agritech)',
-    status: 'Ongoing · Robotics',
+    title: 'terra-horizon-trek-planner',
+    status: 'JavaScript · Leaflet',
+    url: 'https://github.com/KarthikeyaKollimarla/terra-horizon-trek-planner',
     detail:
-      'Multi-deployment humanoid robot engineered for search-and-rescue and agritech field applications.',
+      'Interactive trek planner covering 101 trails across India, Bhutan & Nepal with Leaflet explorer map, elevation graphs & A4 print dossiers.',
   },
   {
-    title: 'IRC Rover & Agri Bot',
-    status: 'Robotics',
+    title: 'OFFGRID-FINAL- (NAGRIK-AI)',
+    status: 'TypeScript · Full-Stack AI',
+    url: 'https://github.com/KarthikeyaKollimarla/OFFGRID-FINAL-',
     detail:
-      'Planned IRC rover for obstacle avoidance & real-time mapping, plus agriculture-assistance robot.',
+      'Full-stack AI-powered civic grievance triage & redressal platform built with React 19, TypeScript, FastAPI, Groq/Gemini & Leaflet.heat.',
   },
   {
-    title: 'Smart Car, Pick & Place, Robosoccer & IoT',
-    status: 'Completed',
+    title: 'agriedge-integrated',
+    status: 'HTML · Agritech',
+    url: 'https://github.com/KarthikeyaKollimarla/agriedge-integrated',
     detail:
-      'Semi-autonomous smart car, servo pick-and-place arm, robosoccer bot, and ESP-based home automation.',
+      'Smart agriculture & irrigation platform integrating crop disease detection and automated irrigation control.',
+  },
+  {
+    title: 'hostel-essentials',
+    status: 'TypeScript · Web App',
+    url: 'https://github.com/KarthikeyaKollimarla/hostel-essentials',
+    detail:
+      'Campus utility and hostel essentials marketplace/management web application.',
+  },
+  {
+    title: 'recurz-repo-1-',
+    status: 'Python · Hackathon',
+    url: 'https://github.com/KarthikeyaKollimarla/recurz-repo-1-',
+    detail: 'Recurz hackathon project built in Python.',
+  },
+  {
+    title: '32-Sensor Femto Sat & SAR Drone',
+    status: 'PCB · UAV & Swarm',
+    url: 'https://github.com/KarthikeyaKollimarla',
+    detail:
+      'Under-20g 32-sensor femto satellite PCB, autonomous search-and-rescue drone, swarm drone research & INSPIRE MANAK (2024) Smart Irrigation.',
   },
 ];
 
@@ -154,7 +187,7 @@ function StickyProjectCard({
             </div>
           </div>
 
-          <LiveProjectButton href="#projects-archive" label="Details" />
+          <LiveProjectButton href={project.repoUrl} label="GitHub Repo" />
         </div>
 
         <p className="text-[#D7E2EA]/75 font-light text-xs sm:text-sm md:text-base max-w-4xl mb-5">
@@ -232,28 +265,40 @@ export function ProjectsSection() {
         ))}
       </div>
 
-      {/* Complete Engineering Log */}
+      {/* Complete GitHub & Hardware Archive */}
       <div id="projects-archive" className="max-w-6xl mx-auto mt-20 sm:mt-28">
         <FadeIn delay={0} y={30}>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-[#D7E2EA]/15 pb-6">
             <div>
               <p className="text-xs sm:text-sm uppercase tracking-widest text-[#D7E2EA]/60">
-                LinkedIn &amp; Resume Engineering Log
+                GitHub Repositories &amp; Hardware Builds
               </p>
               <h3 className="text-2xl sm:text-4xl font-bold uppercase text-[#D7E2EA] tracking-tight mt-1">
-                All Projects &amp; Hardware Builds
+                All Projects &amp; CAD / PCB Repos
               </h3>
             </div>
-            <span className="text-xs uppercase tracking-widest text-[#D7E2EA]/50">
-              Manipal University Jaipur · B.Tech ECE
-            </span>
+            <a
+              href="https://github.com/KarthikeyaKollimarla"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-[#BBCCD7] hover:text-white transition-colors"
+            >
+              <Github className="w-4 h-4" />
+              github.com/KarthikeyaKollimarla
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           </div>
         </FadeIn>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-          {ARCHIVE_PROJECTS.map((item, idx) => (
-            <FadeIn key={item.title} delay={idx * 0.05} y={20}>
-              <div className="h-full rounded-3xl border border-[#D7E2EA]/20 bg-[#121212] p-6 flex flex-col justify-between gap-4 hover:border-[#D7E2EA]/50 transition-colors">
+          {GITHUB_REPOS.map((item, idx) => (
+            <FadeIn key={item.title} delay={idx * 0.04} y={20}>
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-full rounded-3xl border border-[#D7E2EA]/20 bg-[#121212] p-6 flex flex-col justify-between gap-4 hover:border-[#D7E2EA]/60 transition-colors group"
+              >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <Cpu className="w-4 h-4 text-[#BBCCD7]" />
@@ -261,14 +306,15 @@ export function ProjectsSection() {
                       {item.status}
                     </span>
                   </div>
-                  <h4 className="text-lg font-semibold uppercase text-[#D7E2EA] tracking-tight mb-2">
-                    {item.title}
+                  <h4 className="text-lg font-semibold uppercase text-[#D7E2EA] tracking-tight mb-2 flex items-center justify-between gap-2">
+                    <span className="truncate">{item.title}</span>
+                    <ExternalLink className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 shrink-0 transition-opacity" />
                   </h4>
                   <p className="text-sm font-light text-[#D7E2EA]/70 leading-relaxed">
                     {item.detail}
                   </p>
                 </div>
-              </div>
+              </a>
             </FadeIn>
           ))}
         </div>
@@ -337,6 +383,16 @@ export function ProjectsSection() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
+          <a
+            href="https://github.com/KarthikeyaKollimarla"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="inline-flex items-center gap-2 rounded-full border border-[#D7E2EA]/30 px-5 py-2.5 text-xs uppercase tracking-widest text-[#D7E2EA] hover:bg-[#D7E2EA]/10 transition-colors"
+          >
+            <Github className="w-4 h-4" />
+            GitHub
+          </a>
           <a
             href="https://www.linkedin.com/in/karthikeya-kollimarla-545887395/"
             target="_blank"
