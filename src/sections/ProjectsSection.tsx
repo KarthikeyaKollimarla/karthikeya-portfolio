@@ -181,7 +181,7 @@ function StickyProjectCard({
           scale,
           top: `${index * 28}px`,
         }}
-        className="relative w-full max-w-6xl rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA] bg-[#0C0C0C] p-4 sm:p-6 md:p-8"
+        className="relative w-full max-w-6xl rounded-[40px] sm:rounded-[50px] md:rounded-[60px] border-2 border-[#D7E2EA]/85 bg-[#0C0C0C] p-4 sm:p-6 md:p-8 shadow-[0_24px_80px_rgba(0,0,0,0.85)] transition-colors duration-300 hover:border-[#D7E2EA]"
       >
         {/* Top Row */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
@@ -312,7 +312,7 @@ export function ProjectsSection() {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-full rounded-3xl border border-[#D7E2EA]/20 bg-[#121212] p-5 flex flex-col justify-between gap-4 hover:border-[#D7E2EA]/60 transition-colors group"
+                className="h-full rounded-3xl border border-[#D7E2EA]/20 bg-[#121212] p-5 flex flex-col justify-between gap-4 hover:border-[#D7E2EA]/60 hover:-translate-y-1 transition-all duration-300 group"
               >
                 <div>
                   {item.image ? (

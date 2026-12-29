@@ -1,6 +1,7 @@
 import { AnimatedText } from '../components/AnimatedText';
 import { ContactButton } from '../components/ContactButton';
 import { FadeIn } from '../components/FadeIn';
+import { FloatingSTM32 } from '../components/FloatingSTM32';
 
 const ABOUT_BIO =
   'I love peeling back layers of abstraction. Currently pivoting into Embedded Systems and Hardware Design, concentrating heavily on Embedded C and Verilog HDL — architecting state machines in RTL, writing memory-efficient bare-metal drivers for STM32 and RP2040, and exploring FPGA architectures to bridge high-level logic with register-level execution.';
@@ -70,6 +71,24 @@ export function AboutSection() {
           className="w-[130px] sm:w-[170px] md:w-[220px] h-auto object-contain opacity-80"
         />
       </FadeIn>
+
+      {/* Mid-flank Floating Animated STM32 Boards */}
+      <FloatingSTM32
+        className="hidden md:block absolute left-[4%] top-[46%] w-[115px] lg:w-[140px] opacity-85"
+        delay={0.4}
+        duration={5.8}
+        rotateFrom={-10}
+        rotateTo={8}
+        yOffset={14}
+      />
+      <FloatingSTM32
+        className="hidden md:block absolute right-[4%] top-[48%] w-[115px] lg:w-[140px] opacity-85"
+        delay={1.1}
+        duration={6.4}
+        rotateFrom={12}
+        rotateTo={-5}
+        yOffset={16}
+      />
 
       {/* Main Content */}
       <div className="relative z-10 flex flex-col items-center">

@@ -52,7 +52,7 @@ export function ServicesSection() {
         {CAPABILITIES.map((item, i) => (
           <FadeIn key={item.number} delay={i * 0.1} y={30}>
             <div
-              className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 md:gap-16 py-8 sm:py-10 md:py-12"
+              className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-10 md:gap-16 py-8 sm:py-10 md:py-12 transition-all duration-300 hover:pl-3 sm:hover:pl-5 rounded-2xl hover:bg-[#0C0C0C]/[0.025]"
               style={{
                 borderBottom:
                   i < CAPABILITIES.length - 1
