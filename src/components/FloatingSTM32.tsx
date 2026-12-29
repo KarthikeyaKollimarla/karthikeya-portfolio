@@ -41,10 +41,11 @@ export function FloatingSTM32({
         draggable={false}
         className="w-full h-auto object-contain rounded-2xl mix-blend-lighten drop-shadow-[0_12px_28px_rgba(96,165,250,0.22)]"
         style={{
+          filter: 'contrast(1.12) brightness(0.95)',
           WebkitMaskImage:
-            'radial-gradient(ellipse 82% 82% at 50% 50%, #000 62%, transparent 100%)',
+            'radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 94%)',
           maskImage:
-            'radial-gradient(ellipse 82% 82% at 50% 50%, #000 62%, transparent 100%)',
+            'radial-gradient(ellipse 72% 72% at 50% 50%, #000 50%, transparent 94%)',
         }}
       />
     </motion.div>
