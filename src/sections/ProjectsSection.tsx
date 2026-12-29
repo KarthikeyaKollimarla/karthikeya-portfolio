@@ -1,5 +1,5 @@
 import { motion, MotionValue, useScroll, useTransform } from 'framer-motion';
-import { Award, Cpu, ExternalLink, Github, Instagram, Linkedin, Mail } from 'lucide-react';
+import { Award, Cpu, ExternalLink, Github, Instagram, Linkedin, Mail, Wrench } from 'lucide-react';
 import { useRef } from 'react';
 import { ContactButton } from '../components/ContactButton';
 import { FadeIn } from '../components/FadeIn';
@@ -18,50 +18,93 @@ interface FeaturedProject {
 const FEATURED_PROJECTS: FeaturedProject[] = [
   {
     number: '01',
-    category: 'C++ · KiCad PCB · 2-Stage Gearbox CAD',
-    name: 'LH44 v3.0 — 140g FLF Robot',
+    category: 'STM32F411 · 50×70mm KiCad PCB · Active Suction',
+    name: 'Still We Rise — FLF & Maze Bot',
     summary:
-      '140g ultra-fast FLF robot: STM32F411, Swept-Delta KiCad PCB, 9.77:1 2-stage 8520 gearbox CAD (STL/STEP), LQR firmware & 15.67m track optimization, alongside Active Suction & 2.8 kHz PID.',
-    repoUrl: 'https://github.com/KarthikeyaKollimarla/lh44-flf-bot',
-    col1Images: ['/images/stm32-pcb.jpg', '/images/micromouse-win.jpg'],
+      'Custom 50×70 mm 2-layer KiCad 10 PCB (0 DRC/ERC), STM32F411CEU6 @ 100 MHz, ARC16 16-ch IR array, x4 quadrature encoders, MPU-9250 IMU, 25 kHz ESC ducted suction impeller & 2.8 kHz PID (Dry Run 30s, Shortest-Path 26s, FLF 8s).',
+    repoUrl: 'https://github.com/KarthikeyaKollimarla',
+    col1Images: ['/images/still-we-rise-3d.png', '/images/stm32-pcb.jpg'],
     col2Image: '/images/stm32-pcb.jpg',
   },
   {
     number: '02',
-    category: 'Python · KiCad 10 · IIT Hyderabad',
+    category: 'Build123d Parametric CAD · TPU 95A · STEP / STL',
+    name: 'RAGE — 1.5 kg Eggbeater Combat Bot',
+    summary:
+      '1.5 kg (3 lb) invertible 2WD eggbeater combat robot engineered in Build123d parametric CAD with a 3D-printable TPU 95A chassis, full internal electronics packaging, STEP/STL manufacturing files & BOM.',
+    repoUrl: 'https://github.com/KarthikeyaKollimarla/rage-1.5kg-combat-bot',
+    col1Images: ['/images/rage-body.png', '/images/rage-lid-off.png'],
+    col2Image: '/images/rage-body.png',
+  },
+  {
+    number: '03',
+    category: 'Python · KiCad 10 · 3rd Place TechIdeate 2026',
     name: 'Pico de Galle — Micromouse 2W',
     summary:
-      'Custom 70×90 mm 2-layer modular PCB (0 DRC), Raspberry Pi Pico 2W, 74HC238N & CD4051 multiplexed IR array, MicroPython coupled state-space LQR controller & dynamic floodfill. 3rd Place at TechIdeate 2026.',
+      'Custom 70×90 mm 2-layer modular PCB (0 DRC), Raspberry Pi Pico 2W, 74HC238N & CD4051 multiplexed IR array, MicroPython coupled state-space LQR controller & dynamic floodfill for IIT Hyderabad Maze Explorer.',
     repoUrl: 'https://github.com/KarthikeyaKollimarla/micromouse-maze-explorer-mpy',
     col1Images: ['/images/micromouse-pcb-top.jpg', '/images/micromouse-win.jpg'],
     col2Image: '/images/micromouse-pcb-both.jpg',
   },
-  {
-    number: '03',
-    category: 'TypeScript · React 19 · FastAPI · AI',
-    name: 'OFFGRID / NAGRIK-AI Platform',
-    summary:
-      'AI civic grievance triage platform ("Your City. Your Voice.") with Web Speech API (English, Hindi, Hinglish), Leaflet.heat hotspot mapping, deterministic safety guardrails over Groq/Gemini LLMs & Vercel deployment.',
-    repoUrl: 'https://github.com/KarthikeyaKollimarla/OFFGRID-FINAL-',
-    col1Images: ['/images/nagrik-ai.png', '/images/profile-banner.jpg'],
-    col2Image: '/images/nagrik-ai.png',
-  },
 ];
 
-const GITHUB_REPOS = [
+interface RepoCard {
+  title: string;
+  status: string;
+  url: string;
+  detail: string;
+  image?: string;
+  underDevelopment?: boolean;
+}
+
+const GITHUB_REPOS: RepoCard[] = [
   {
-    title: 'lh44-flf-bot',
-    status: 'C++ · Hardware & CAD',
+    title: 'LH44 v3.0 — 140g Ultra-Fast FLF (lh44-flf-bot)',
+    status: 'Under Development',
     url: 'https://github.com/KarthikeyaKollimarla/lh44-flf-bot',
+    underDevelopment: true,
     detail:
-      'LH44 v3.0 — 140g Ultra-Fast FLF Robot (STM32F411, Swept-Delta KiCad PCB, 9.77:1 2-Stage 8520 Gearbox CAD, LQR Firmware & 15.67m Track).',
+      'Next-gen 140g ultra-fast FLF robot in development: STM32F411, Swept-Delta KiCad PCB, 9.77:1 2-Stage 8520 Gearbox CAD, LQR Firmware & 15.67m Track.',
   },
   {
-    title: 'rage-1.5kg-combat-bot',
+    title: 'HammerTime FLF & Maze (hammer-time-flf-maze)',
+    status: 'C++ · THT PCB & CAD',
+    url: 'https://github.com/KarthikeyaKollimarla/hammer-time-flf-maze',
+    image: '/images/hammertime-pcb-top.png',
+    detail:
+      'STM32F411CEU6 Autonomous Maze Solver & Fastest Line Follower firmware with custom non-SMD THT PCB, bridge assembly CAD & Dijkstra graph solver.',
+  },
+  {
+    title: '32-Sensor FemtoSat LEO Payload',
+    status: 'SMD PCB · Under 20 g',
+    url: 'https://github.com/KarthikeyaKollimarla',
+    image: '/images/femtosat-smd-top.png',
+    detail:
+      'Custom JLCPCB SMD-assembled PCB integrating 32 raw IC sensors for a lightweight (<20 g) Low-Earth Orbit femto satellite payload.',
+  },
+  {
+    title: 'Still We Rise (50×70mm Active Suction FLF)',
+    status: 'STM32F411 · Completed',
+    url: 'https://github.com/KarthikeyaKollimarla',
+    image: '/images/still-we-rise-3d.png',
+    detail:
+      'Original STM32F411CEU6 active-suction line maze solver & FLF robot on a custom 50×70 mm KiCad 10 carrier board (Dry Run 30s, Shortest-Path 26s, FLF 8s).',
+  },
+  {
+    title: 'RAGE 1.5 kg Combat Bot (rage-1.5kg-combat-bot)',
     status: 'Python · Build123d CAD',
     url: 'https://github.com/KarthikeyaKollimarla/rage-1.5kg-combat-bot',
+    image: '/images/rage-lid-off.png',
     detail:
-      'RAGE — 1.5 kg (3 lb) invertible 2WD eggbeater combat robot with TPU 95A chassis, Build123d parametric CAD, STEP/STL 3D print files, and BOM.',
+      'Invertible 2WD eggbeater combat robot with TPU 95A chassis, Build123d parametric CAD, STEP/STL 3D-print files, and full BOM.',
+  },
+  {
+    title: 'OFFGRID-FINAL- (NAGRIK-AI)',
+    status: 'TypeScript · Full-Stack AI',
+    url: 'https://github.com/KarthikeyaKollimarla/OFFGRID-FINAL-',
+    image: '/images/nagrik-ai.png',
+    detail:
+      'AI-powered civic grievance triage platform ("Your City. Your Voice.") with React 19, TypeScript, FastAPI, Groq/Gemini & Leaflet.heat.',
   },
   {
     title: 'flysky-rp2040-tx-rx',
@@ -78,32 +121,11 @@ const GITHUB_REPOS = [
       'ESP32-C6 Spy GameBox, KiCad 10 2-layer carrier PCB, Arduino Mega 2560 USB Web Games & 12-Ch DJ Audio Mixer.',
   },
   {
-    title: 'hammer-time-flf-maze',
-    status: 'C++ · STM32F411',
-    url: 'https://github.com/KarthikeyaKollimarla/hammer-time-flf-maze',
-    detail:
-      'STM32F411CEU6 Autonomous Maze Solver & Fastest Line Follower (FLF) firmware with active suction, Dijkstra solver & 2.8 kHz PID.',
-  },
-  {
-    title: 'micromouse-maze-explorer-mpy',
-    status: 'MicroPython · LQR',
-    url: 'https://github.com/KarthikeyaKollimarla/micromouse-maze-explorer-mpy',
-    detail:
-      'Pico de Galle — Raspberry Pi Pico 2 MicroPython autonomous maze-solving micromouse firmware for IIT Hyderabad Maze Explorer.',
-  },
-  {
     title: 'terra-horizon-trek-planner',
     status: 'JavaScript · Leaflet',
     url: 'https://github.com/KarthikeyaKollimarla/terra-horizon-trek-planner',
     detail:
       'Interactive trek planner covering 101 trails across India, Bhutan & Nepal with Leaflet explorer map, elevation graphs & A4 print dossiers.',
-  },
-  {
-    title: 'OFFGRID-FINAL- (NAGRIK-AI)',
-    status: 'TypeScript · Full-Stack AI',
-    url: 'https://github.com/KarthikeyaKollimarla/OFFGRID-FINAL-',
-    detail:
-      'Full-stack AI-powered civic grievance triage & redressal platform built with React 19, TypeScript, FastAPI, Groq/Gemini & Leaflet.heat.',
   },
   {
     title: 'agriedge-integrated',
@@ -124,13 +146,6 @@ const GITHUB_REPOS = [
     status: 'Python · Hackathon',
     url: 'https://github.com/KarthikeyaKollimarla/recurz-repo-1-',
     detail: 'Recurz hackathon project built in Python.',
-  },
-  {
-    title: '32-Sensor Femto Sat & SAR Drone',
-    status: 'PCB · UAV & Swarm',
-    url: 'https://github.com/KarthikeyaKollimarla',
-    detail:
-      'Under-20g 32-sensor femto satellite PCB, autonomous search-and-rescue drone, swarm drone research & INSPIRE MANAK (2024) Smart Irrigation.',
   },
 ];
 
@@ -297,16 +312,38 @@ export function ProjectsSection() {
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-full rounded-3xl border border-[#D7E2EA]/20 bg-[#121212] p-6 flex flex-col justify-between gap-4 hover:border-[#D7E2EA]/60 transition-colors group"
+                className="h-full rounded-3xl border border-[#D7E2EA]/20 bg-[#121212] p-5 flex flex-col justify-between gap-4 hover:border-[#D7E2EA]/60 transition-colors group"
               >
                 <div>
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-40 object-cover rounded-2xl mb-4 border border-[#D7E2EA]/10"
+                    />
+                  ) : item.underDevelopment ? (
+                    <div className="w-full h-40 rounded-2xl mb-4 border border-dashed border-[#D7E2EA]/25 bg-[#0C0C0C] flex flex-col items-center justify-center gap-2 text-[#D7E2EA]/60">
+                      <Wrench className="w-6 h-6 text-[#BBCCD7]" />
+                      <span className="text-xs uppercase tracking-widest">
+                        Under Development · Photos Coming Soon
+                      </span>
+                    </div>
+                  ) : null}
+
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <Cpu className="w-4 h-4 text-[#BBCCD7]" />
-                    <span className="text-[11px] uppercase tracking-widest text-[#BBCCD7] border border-[#D7E2EA]/25 rounded-full px-3 py-0.5">
+                    <span
+                      className={`text-[11px] uppercase tracking-widest rounded-full px-3 py-0.5 border ${
+                        item.underDevelopment
+                          ? 'text-amber-300 border-amber-400/40 bg-amber-500/10'
+                          : 'text-[#BBCCD7] border-[#D7E2EA]/25'
+                      }`}
+                    >
                       {item.status}
                     </span>
                   </div>
-                  <h4 className="text-lg font-semibold uppercase text-[#D7E2EA] tracking-tight mb-2 flex items-center justify-between gap-2">
+                  <h4 className="text-base font-semibold uppercase text-[#D7E2EA] tracking-tight mb-2 flex items-center justify-between gap-2">
                     <span className="truncate">{item.title}</span>
                     <ExternalLink className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 shrink-0 transition-opacity" />
                   </h4>
